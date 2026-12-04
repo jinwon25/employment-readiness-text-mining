@@ -57,11 +57,11 @@ flowchart LR
 
 대표 샘플 약 700건을 수동 라벨링하고 [`beomi/KcELECTRA-base-v2022`](https://huggingface.co/beomi/KcELECTRA-base-v2022)를 3개 클래스로 파인튜닝했습니다. 공개 집계로 보존한 학습 기록에서는 중복·결측 제거 후 672건을 학습 537건, 검증 135건으로 층화 분할했습니다.
 
-검증 loss는 1 epoch의 `0.742`에서 3 epoch의 `0.600`까지 개선됐고, 이후 소폭 상승해 3 epoch 체크포인트를 기준 모델로 선택했습니다. 이 흐름은 수동 라벨 데이터에 맞춘 파인튜닝이 학습되었고 적절한 종료 시점을 선택했다는 근거로 사용했습니다.
+수동 라벨로 파인튜닝한 모델의 검증 loss는 1 epoch에서 `0.742`, 3 epoch에서 `0.600`이었습니다. 이후에는 검증 loss가 조금 올라 3 epoch 체크포인트를 기준 모델로 선택했습니다.
 
 ![KcELECTRA epoch별 검증 loss](./visualizations/sentiment_validation.png)
 
-분류 품질은 Accuracy 하나보다 Macro-F1·클래스별 recall·confusion matrix를 함께 보는 평가 체계로 정의했습니다. 원문을 제거한 [학습 집계 기록](./data/derived/reported_evidence.json)에 epoch별 validation loss가 보존되어 있어 이를 현재 성능 근거로 제시하며, 검증 예측값을 복원할 수 있을 때는 [`evaluate_sentiment.py`](./scripts/evaluate_sentiment.py)로 동일 기준의 지표를 바로 산출할 수 있습니다. 모델 기록과 해석 기준은 [분석 근거와 적용 범위](./reports/ANALYSIS_EVIDENCE.md)에 정리했습니다.
+감정 분류는 Accuracy와 함께 Macro-F1, 클래스별 recall, confusion matrix로 평가하도록 기준을 정했습니다. 현재 공개한 성능 근거는 원문을 제외한 [학습 집계 기록](./data/derived/reported_evidence.json)의 epoch별 validation loss입니다. 검증 예측값을 복원할 수 있으면 [`evaluate_sentiment.py`](./scripts/evaluate_sentiment.py)로 나머지 지표를 계산할 수 있습니다. 모델 기록과 해석 기준은 [분석 근거와 적용 범위](./reports/ANALYSIS_EVIDENCE.md)에 정리했습니다.
 
 ### 3. 부정 게시글의 고민 주제를 4개 토픽으로 정리
 
